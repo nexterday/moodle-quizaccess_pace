@@ -52,16 +52,18 @@ final class lookback_test extends pace_testcase {
      * @return int id of the attempt
      */
     private function finish_attempt(\stdClass $quiz, ?\stdClass $user = null): int {
-        $attempt = $this->start_attempt($quiz, time() - 1200, $user);
-        time_store::record($attempt, '1:125:2,2:600:1', time());
+        // Read once: a second that passes in between would change the times.
+        $now = time();
+        $attempt = $this->start_attempt($quiz, $now - 1200, $user);
+        time_store::record($attempt, '1:125:2,2:600:1', $now);
         $attemptobj = quiz_attempt::create($attempt->id);
-        $attemptobj->process_submitted_actions(time(), false, [1 => ['answer' => 'frog']]);
+        $attemptobj->process_submitted_actions($now, false, [1 => ['answer' => 'frog']]);
         $attemptobj = quiz_attempt::create($attempt->id);
         if (method_exists($attemptobj, 'process_submit')) {
-            $attemptobj->process_submit(time(), false);
-            $attemptobj->process_grade_submission(time());
+            $attemptobj->process_submit($now, false);
+            $attemptobj->process_grade_submission($now);
         } else {
-            $attemptobj->process_finish(time(), false);
+            $attemptobj->process_finish($now, false);
         }
         return $attempt->id;
     }

@@ -26,6 +26,10 @@ If students do not see the marks during the attempt, the time is divided by the 
 
 A description between the questions gets no time of its own. Give it a weight if it is long to read.
 
+## More time during the attempt
+
+Give extra time with an override for a person or a group, as in every quiz. The clock of the quiz and the plan stretch together as soon as the page of the student saves. Moodle saves while somebody types, and with each new page. If a student only reads, ask them to reload the page.
+
 ## What students see before they start
 
 The marks and the planned time of each section, the share for checking, and "Begin with" to start at another section. In a quiz in fixed order there is no "Begin with". If the quiz asks for a password in the same form, the names of the sections are replaced by numbers.

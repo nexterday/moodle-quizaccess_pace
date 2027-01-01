@@ -88,7 +88,10 @@ class choices {
         $shares = [];
         foreach (settings::check_shares() as $share) {
             $shares[$share] = $share
-                ? get_string('check_option', 'quizaccess_pace', text::duration($seconds * $share / 100))
+                ? get_string('check_option', 'quizaccess_pace', [
+                    'share' => get_string('percents', 'moodle', $share),
+                    'time' => text::duration($seconds * $share / 100),
+                ])
                 : get_string('check_none', 'quizaccess_pace');
         }
         $mform->addElement('select', 'pace_check', get_string('check', 'quizaccess_pace'), $shares);

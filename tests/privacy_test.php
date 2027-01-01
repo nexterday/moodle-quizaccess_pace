@@ -96,4 +96,16 @@ final class privacy_test extends pace_testcase {
         $this->assertSame(0, $DB->count_records('quizaccess_pace_attempt'));
         $this->assertSame([], time_store::get($attempts[2]->id));
     }
+
+    public function test_uninstalling_removes_the_choices_of_people(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/quiz/accessrule/pace/db/uninstall.php');
+        $user = $this->getDataGenerator()->create_user();
+        set_user_preference('quizaccess_pace_view', 'words', $user);
+        set_user_preference('quizaccess_pace_folded', 1, $user);
+        set_user_preference('quizaccess_other', 1, $user);
+        xmldb_quizaccess_pace_uninstall();
+        $this->assertSame(0, $DB->count_records_select('user_preferences', "name LIKE 'quizaccess_pace%'"));
+        $this->assertSame(1, $DB->count_records('user_preferences', ['name' => 'quizaccess_other']));
+    }
 }

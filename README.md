@@ -26,7 +26,7 @@ The student decides before the start how much time to keep for checking, from no
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-extra-dark.svg"><img src="docs/images/scene-extra-light.svg" width="100%" alt="A student has used 45 of 60 minutes and done half of the work. The teacher adds 30 minutes. Now half of the time is used, and the student is on course."></picture>
 
-The teacher adds the time as in every other quiz. The guide follows with the next save, usually within a minute.
+The teacher adds the time as in every other quiz. The clock of the quiz and the guide follow together when the page of the student saves, usually within a minute of typing. A page on which nobody types learns of it with the next page or a reload. That is how the quiz itself works.
 
 ## What happens when somebody does not want to see it?
 
@@ -56,6 +56,12 @@ The numbers in this picture are an example. The figures need at least five peopl
 4. If a question takes longer than its marks suggest, give it more weight under "Weights and milestones".
 
 Moodle 5.0 to 5.3. No other plugin, no outside service.
+
+## What was tested
+
+Version 0.9.0: 89 unit tests with 305 checks on Moodle 5.0 to 5.3 with MariaDB and PostgreSQL, 26 tests of the JavaScript, 7 scenarios in Chrome with checks for accessibility. By script in Chrome, Firefox and WebKit, in Boost and Classic, from 390 to 1920 pixels, in light, dark and right-to-left. 300 people in one quiz on a laptop without a failed request.
+
+Not tested: real courses, a real phone, a screen reader used by a person. The numbers do not replace a trial on your own site.
 
 ## Where to read on
 
