@@ -17,6 +17,7 @@
 namespace quizaccess_pace\local;
 
 use core\hook\output\before_footer_html_generation;
+use mod_quiz\quiz_settings;
 
 /**
  * Brings the pace guide onto the page of a running attempt.
@@ -52,17 +53,22 @@ class page {
      * The quiz calls this for the start, summary and review pages as well.
      *
      * @param \moodle_page $page the page
-     * @param \stdClass $quiz settings of the quiz, with overrides of the person
+     * @param quiz_settings $quizobj the quiz, with overrides of the person
+     * @param \stdClass $settings settings of the guide
      */
-    public static function setup(\moodle_page $page, \stdClass $quiz): void {
+    public static function setup(\moodle_page $page, quiz_settings $quizobj, \stdClass $settings): void {
         global $DB, $USER;
         self::$config = null;
         if (!str_ends_with($page->url->get_path(), '/mod/quiz/attempt.php')) {
             return;
         }
-        $attempt = $DB->get_record('quiz_attempts', ['id' => (int) $page->url->param('attempt'), 'quiz' => $quiz->id]);
+        $attempt = $DB->get_record('quiz_attempts', ['id' => (int) $page->url->param('attempt'), 'quiz' => $quizobj->get_quizid()]);
         if (!$attempt || (int) $attempt->userid !== (int) $USER->id) {
             return;
+        }
+        $start = choices::apply($quizobj, $settings, $attempt);
+        if ($start && !$page->url->param('page')) {
+            redirect(new \moodle_url($page->url, ['page' => $start]));
         }
         self::$config = [
             'attempt' => (int) $attempt->id,

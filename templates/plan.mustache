@@ -1,0 +1,94 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_pace/plan
+
+    Table of all questions with weight, milestone and planned time.
+
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "action": "#",
+        "cmid": 5,
+        "sesskey": "abc",
+        "hiddenmarks": false,
+        "haserrors": false,
+        "check": 10,
+        "seconds": 3600,
+        "notimelimit": false,
+        "separator": ".",
+        "max": 89,
+        "backurl": "#",
+        "rows": [
+            {"section": "Basics", "id": 11, "slot": 1, "number": "1", "name": "Voltage across R2", "marks": "2", "default": "2",
+                "weight": "3", "weighterror": null, "by": "", "byerror": null, "planned": "20.3 min"},
+            {"section": null, "id": 12, "slot": 2, "number": "2", "name": "Gain of the amplifier", "marks": "5", "default": "5",
+                "weight": "", "weighterror": null, "by": "50", "byerror": null, "planned": "33.7 min"}
+        ]
+    }
+}}
+<p>{{#str}}plan_intro, quizaccess_pace, {{check}}{{/str}}</p>
+{{#hiddenmarks}}<p>{{#str}}plan_hiddenmarks, quizaccess_pace{{/str}}</p>{{/hiddenmarks}}
+{{#notimelimit}}<p>{{#str}}plan_notimelimit, quizaccess_pace{{/str}}</p>{{/notimelimit}}
+{{#haserrors}}<div class="alert alert-danger" role="alert">{{#str}}plan_errors, quizaccess_pace{{/str}}</div>{{/haserrors}}
+<form method="post" action="{{action}}" class="quizaccess_pace-plan" data-check="{{check}}" data-seconds="{{seconds}}" data-separator="{{separator}}">
+    <input type="hidden" name="cmid" value="{{cmid}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="save" value="1">
+    <table class="table">
+        <caption class="visually-hidden">{{#str}}plan, quizaccess_pace{{/str}}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}question{{/str}}</th>
+                <th scope="col">{{#str}}marks, quizaccess_pace{{/str}}</th>
+                <th scope="col">{{#str}}weight, quizaccess_pace{{/str}}</th>
+                <th scope="col">{{#str}}milestone, quizaccess_pace{{/str}}</th>
+                <th scope="col">{{#str}}plannedtime, quizaccess_pace{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            {{#section}}
+            <tr class="quizaccess_pace-section"><th scope="colgroup" colspan="5">{{{section}}}</th></tr>
+            {{/section}}
+            <tr data-slot="{{slot}}" data-default="{{default}}">
+                <th scope="row"><span class="quizaccess_pace-number">{{number}}</span> {{{name}}}</th>
+                <td data-label="{{#str}}marks, quizaccess_pace{{/str}}">{{marks}}</td>
+                <td data-label="{{#str}}weight, quizaccess_pace{{/str}}">
+                    <input type="text" inputmode="decimal" maxlength="7" name="weight[{{id}}]" value="{{weight}}" placeholder="{{default}}"
+                        class="form-control {{#weighterror}}is-invalid{{/weighterror}}" aria-label="{{#str}}weight_of, quizaccess_pace, {{number}}{{/str}}"
+                        {{#weighterror}}aria-invalid="true" aria-describedby="quizaccess_pace-weight{{id}}"{{/weighterror}}>
+                    {{#weighterror}}<div class="invalid-feedback" id="quizaccess_pace-weight{{id}}">{{weighterror}}</div>{{/weighterror}}
+                </td>
+                <td data-label="{{#str}}milestone, quizaccess_pace{{/str}}">
+                    <input type="text" inputmode="numeric" maxlength="2" name="by[{{id}}]" value="{{by}}"
+                        class="form-control {{#byerror}}is-invalid{{/byerror}}" aria-label="{{#str}}milestone_of, quizaccess_pace, {{number}}{{/str}}"
+                        {{#byerror}}aria-invalid="true" aria-describedby="quizaccess_pace-by{{id}}"{{/byerror}}>
+                    {{#byerror}}<div class="invalid-feedback" id="quizaccess_pace-by{{id}}">{{byerror}}</div>{{/byerror}}
+                </td>
+                <td data-label="{{#str}}plannedtime, quizaccess_pace{{/str}}" data-region="planned">{{planned}}</td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">{{#str}}savechanges{{/str}}</button>
+        <a href="{{backurl}}" class="btn btn-secondary">{{#str}}backtoquiz, quizaccess_pace{{/str}}</a>
+    </div>
+</form>

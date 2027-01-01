@@ -129,15 +129,17 @@ class time_store {
      */
     public static function delete_orphans(): int {
         global $DB;
-        $sql = "SELECT t.id
-                  FROM {quizaccess_pace_time} t
-             LEFT JOIN {quiz_attempts} a ON a.id = t.attemptid
-                 WHERE a.id IS NULL
-              ORDER BY t.id";
         $count = 0;
-        while ($rows = $DB->get_records_sql($sql, [], 0, 1000)) {
-            $DB->delete_records_list('quizaccess_pace_time', 'id', array_keys($rows));
-            $count += count($rows);
+        foreach (['quizaccess_pace_time', 'quizaccess_pace_attempt'] as $table) {
+            $sql = "SELECT t.id
+                      FROM {{$table}} t
+                 LEFT JOIN {quiz_attempts} a ON a.id = t.attemptid
+                     WHERE a.id IS NULL
+                  ORDER BY t.id";
+            while ($rows = $DB->get_records_sql($sql, [], 0, 1000)) {
+                $DB->delete_records_list($table, 'id', array_keys($rows));
+                $count += count($rows);
+            }
         }
         return $count;
     }

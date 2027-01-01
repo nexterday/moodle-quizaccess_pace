@@ -25,10 +25,74 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['enabled'] = 'Pace guide';
-$string['enabled_help'] = 'Helps students to divide their time during the quiz. It compares the time used with the work done and never keeps anybody out. The time per question is recorded.';
+$string['backtoquiz'] = 'Back to the quiz';
+$string['basis'] = 'Divide the time by';
+$string['basis_equal'] = 'Number of questions';
+$string['basis_help'] = 'By marks, a question worth four marks gets four times the time of a question worth one. Single questions can get another weight on the page "Time plan". If students do not see the marks during the attempt, the time is always divided by the number of questions.';
+$string['basis_marks'] = 'Marks';
+$string['before'] = 'Your time';
+$string['before_marks'] = 'You have {$a->time} for {$a->marks} marks.';
+$string['before_time'] = 'You have {$a}.';
+$string['check'] = 'Keep for checking at the end';
+$string['check_none'] = 'Nothing';
+$string['check_option'] = 'About {$a}';
+$string['checkshare'] = 'Time for checking';
+$string['checkshare_help'] = 'This part of the time is kept free at the end. Each student can choose another share before the start.';
+$string['error_milestone'] = 'A whole number from {$a->min} to {$a->max}, higher than the one before.';
+$string['error_off'] = 'The pace guide is off in this quiz.';
+$string['error_weight'] = 'A number from 0 to {$a}.';
+$string['event_plan_saved'] = 'Time plan changed';
+$string['hintfactor'] = 'Hint after';
+$string['hintfactor_help'] = 'How long a question may take before the hint comes, compared with its planned time.';
+$string['hintfactor_value'] = '{$a} times the planned time';
+$string['hints'] = 'Hint at a long question';
+$string['hints_help'] = 'One quiet sentence when a question takes far longer than planned, at most once per question and never while somebody is typing.';
+$string['lessthanaminute'] = 'less than a minute';
+$string['lookback'] = 'Look back';
+$string['lookback_help'] = 'After the attempt, students see how much time each question took. Marks are beside it only when the quiz shows them.';
+$string['marks'] = 'Marks';
+$string['milestone'] = 'Done by (% of the time)';
+$string['milestone_of'] = 'Question {$a} and all before it done by this percentage of the time';
+$string['minutes'] = '{$a} minutes';
+$string['minutes_short'] = '{$a} min';
+$string['oneminute'] = '1 minute';
+$string['overview'] = 'Plan before the start';
+$string['overview_help'] = 'Shows the marks and the planned time of each section in the form in front of the attempt. The names of the sections are replaced by numbers if the quiz asks for a password or something similar in the same form.';
 $string['pace:manage'] = 'Change the settings of the pace guide in a quiz';
+$string['place'] = 'Place';
+$string['place_clock'] = 'Always in view, below the clock';
+$string['place_help'] = 'Where the two lines are during the attempt.';
+$string['place_top'] = 'Above the questions';
+$string['plan'] = 'Time plan';
+$string['plan_errors'] = 'Nothing was saved. Please correct the marked fields.';
+$string['plan_hiddenmarks'] = 'Students do not see the marks during the attempt. So the time is divided by the number of questions, because the plan would give the marks away.';
+$string['plan_intro'] = 'The time is divided among the questions, and {$a}% of it stays free for checking. Give a question another weight if it takes longer than its marks suggest. With "Done by" you set a milestone, for example 50 at the last question of the first half.';
+$string['plan_notimelimit'] = 'This quiz has no time limit, so students see no plan. Here, the planned time is a share of the whole.';
+$string['planlink'] = 'Weights and milestones';
+$string['plannedtime'] = 'Planned time';
+$string['plansaved'] = 'Saved. Running attempts use it from their next page.';
 $string['pluginname'] = 'Quiz pace guide';
+$string['preset'] = 'Pace guide';
+$string['preset_coach'] = 'Coach: lines, hints and a look back';
+$string['preset_figures'] = 'Only figures for teachers';
+$string['preset_help'] = 'Helps students to divide their time. It compares the time used with the work done and never keeps anybody out.
+
+* Quiet: for exams. Two lines, no hints.
+* Coach: for practice. Also one hint per question that takes too long, and a look back after the attempt.
+* Only figures: students see nothing. Teachers see how long the questions take.
+
+It needs a time limit to show a plan. The time per question is recorded in each case, and students are told so.';
+$string['preset_off'] = 'Off';
+$string['preset_own'] = 'Own settings';
+$string['preset_quiet'] = 'Quiet: two lines, no hints';
+$string['preset_site'] = 'Chosen for new quizzes. If it is locked, teachers cannot change it in their quiz.';
+$string['privacy:metadata:attempt'] = 'Own share of the time for checking, chosen before the start of an attempt';
+$string['privacy:metadata:attempt:attemptid'] = 'The quiz attempt';
+$string['privacy:metadata:attempt:checkshare'] = 'Percent of the time kept for checking';
+$string['privacy:metadata:attempt:quizid'] = 'The quiz';
+$string['privacy:metadata:attempt:userid'] = 'The person who made the attempt';
+$string['privacy:metadata:preference:folded'] = 'Whether the guide is folded during an attempt';
+$string['privacy:metadata:preference:view'] = 'How much of the guide the person wants to see';
 $string['privacy:metadata:time'] = 'Time per question of a quiz attempt, as measured by the browser';
 $string['privacy:metadata:time:attemptid'] = 'The quiz attempt';
 $string['privacy:metadata:time:quizid'] = 'The quiz';
@@ -36,4 +100,21 @@ $string['privacy:metadata:time:seconds'] = 'Seconds during which the question wa
 $string['privacy:metadata:time:slot'] = 'The place of the question in the quiz';
 $string['privacy:metadata:time:userid'] = 'The person who made the attempt';
 $string['privacy:metadata:time:visits'] = 'How often the page with the question was opened';
+$string['recorded'] = 'The time you spend on each question is recorded.';
+$string['rule_change'] = 'Change what you see';
+$string['rule_guide'] = 'A pace guide compares your time with your work.';
+$string['runningattempts'] = 'Students are taking this quiz now: {$a}. Changes of the pace guide reach them with their next page.';
+$string['section'] = 'Section';
+$string['sectionnumber'] = 'Section {$a}';
+$string['start'] = 'Begin with';
 $string['taskcleanup'] = 'Delete times of quiz attempts that no longer exist';
+$string['view'] = 'Show during the quiz';
+$string['view_check'] = 'Only when the time for checking begins';
+$string['view_intro'] = 'This counts for all your quizzes with a pace guide. You can change it at any time.';
+$string['view_lines'] = 'Two lines: time used and work done';
+$string['view_off'] = 'Nothing';
+$string['view_words'] = 'One sentence';
+$string['visible'] = 'Show to students';
+$string['visible_help'] = 'Without it, only the time per question is recorded for the figures of the teachers.';
+$string['weight'] = 'Weight';
+$string['weight_of'] = 'Weight of question {$a}';

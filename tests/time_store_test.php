@@ -133,7 +133,7 @@ final class time_store_test extends pace_testcase {
 
     public function test_nothing_is_stored_when_the_guide_is_off(): void {
         $this->preventResetByRollback();
-        $attempt = $this->start_attempt($this->create_quiz(['pace_enabled' => 0]));
+        $attempt = $this->start_attempt($this->create_quiz(['pace_preset' => 'off']));
         $_POST['quizaccess_pace_time'] = '1:10:1';
         quiz_attempt::create($attempt->id)->process_attempt(time(), false, false, 0);
         $this->assertSame([], time_store::get($attempt->id));

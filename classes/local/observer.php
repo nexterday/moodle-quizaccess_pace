@@ -41,7 +41,7 @@ class observer {
             return;
         }
         $attempt = $event->get_record_snapshot('quiz_attempts', $event->objectid);
-        if ($DB->record_exists('quizaccess_pace', ['quizid' => $attempt->quiz, 'enabled' => 1])) {
+        if ($DB->record_exists_select('quizaccess_pace', "quizid = ? AND preset <> 'off'", [$attempt->quiz])) {
             time_store::record($attempt, $sent, time());
         }
     }
@@ -54,5 +54,6 @@ class observer {
     public static function attempt_deleted(\core\event\base $event): void {
         global $DB;
         $DB->delete_records('quizaccess_pace_time', ['attemptid' => $event->objectid]);
+        $DB->delete_records('quizaccess_pace_attempt', ['attemptid' => $event->objectid]);
     }
 }

@@ -1,0 +1,55 @@
+.quizaccess_pace-plan .form-control {
+    max-width: 7rem;
+}
+
+.quizaccess_pace-number {
+    display: inline-block;
+    min-width: 1.5rem;
+    color: var(--bs-secondary-color);
+}
+
+.quizaccess_pace-section th {
+    padding-top: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .quizaccess_pace-plan thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .quizaccess_pace-plan table,
+    .quizaccess_pace-plan tbody,
+    .quizaccess_pace-plan tr,
+    .quizaccess_pace-plan th,
+    .quizaccess_pace-plan td {
+        display: block;
+        border: 0;
+    }
+
+    .quizaccess_pace-plan tr[data-slot] {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .quizaccess_pace-plan td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .quizaccess_pace-plan td::before {
+        content: attr(data-label);
+    }
+}
+
+/* The form in front of an attempt may be wider than a phone in Moodle 5.0. */
+.quizaccess_pace-before {
+    max-width: calc(100vw - 4rem);
+}
