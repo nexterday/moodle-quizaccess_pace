@@ -19,6 +19,7 @@ use mod_quiz\local\access_rule_base;
 use mod_quiz\quiz_attempt;
 use mod_quiz\quiz_settings;
 use quizaccess_pace\local\choices;
+use quizaccess_pace\local\lookback;
 use quizaccess_pace\local\page;
 use quizaccess_pace\local\settings;
 
@@ -64,6 +65,10 @@ class quizaccess_pace extends access_rule_base {
                 html_writer::link($url, get_string('rule_change', 'quizaccess_pace'));
         } else {
             $lines[] = get_string('recorded', 'quizaccess_pace');
+        }
+        $url = $this->settings->visible && $this->settings->lookback ? lookback::newest_url($this->quiz->id) : null;
+        if ($url) {
+            $lines[] = html_writer::link($url, get_string('lookback_newest', 'quizaccess_pace'));
         }
         if (has_capability('quizaccess/pace:manage', $context)) {
             $url = new moodle_url('/mod/quiz/accessrule/pace/plan.php', ['cmid' => $this->quizobj->get_cmid()]);

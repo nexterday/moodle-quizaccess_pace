@@ -36,4 +36,16 @@ $capabilities = [
         ],
         'clonepermissionsfrom' => 'mod/quiz:manage',
     ],
+    // See how much time people spent on the questions.
+    'quizaccess/pace:viewreport' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_MODULE,
+        'archetypes' => [
+            'teacher' => CAP_ALLOW,
+            'editingteacher' => CAP_ALLOW,
+            'manager' => CAP_ALLOW,
+        ],
+        'clonepermissionsfrom' => 'mod/quiz:viewreports',
+    ],
 ];

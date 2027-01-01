@@ -5,6 +5,7 @@ numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Look back after the attempt: time per question beside the plan, and beside the marks as soon as the quiz shows them.
 - Two lines during the attempt, time used and work done, with details on request. They can be folded to a dot.
 - One hint when a question takes far longer than planned, with "Flag it and go on".
 - When the time for checking begins: the questions without an answer and the flagged ones as a short list.

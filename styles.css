@@ -205,3 +205,37 @@
 .quizaccess_pace-before {
     max-width: calc(100vw - 4rem);
 }
+
+.quizaccess_pace-lookback .quizaccess_pace-bars {
+    width: 45%;
+    vertical-align: middle;
+}
+
+.quizaccess_pace-used,
+.quizaccess_pace-planned {
+    display: block;
+    height: 4px;
+    margin: 3px 0;
+    border-radius: 2px;
+    background: var(--bs-primary);
+}
+
+.quizaccess_pace-planned {
+    height: 2px;
+    background: var(--bs-secondary-color);
+}
+
+@media (max-width: 575.98px) {
+    .quizaccess_pace-lookback .quizaccess_pace-bars {
+        width: 30%;
+    }
+
+    .quizaccess_pace-lookback .quizaccess_pace-visits {
+        display: none;
+    }
+
+    .quizaccess_pace-lookback th,
+    .quizaccess_pace-lookback td {
+        padding-inline: 0.25rem;
+    }
+}
