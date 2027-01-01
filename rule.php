@@ -14,8 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
+use mod_quiz\form\preflight_check_form;
 use mod_quiz\local\access_rule_base;
+use mod_quiz\quiz_attempt;
 use mod_quiz\quiz_settings;
+use quizaccess_pace\local\choices;
 use quizaccess_pace\local\page;
 use quizaccess_pace\local\settings;
 
@@ -28,23 +31,97 @@ use quizaccess_pace\local\settings;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class quizaccess_pace extends access_rule_base {
+    /** @var stdClass settings of the guide */
+    private stdClass $settings;
+
+    /**
+     * Creates the rule.
+     *
+     * @param quiz_settings $quizobj the quiz
+     * @param int $timenow the time
+     */
+    public function __construct($quizobj, $timenow) {
+        parent::__construct($quizobj, $timenow);
+        $this->settings = settings::from_quiz($this->quiz);
+    }
+
     #[\Override]
     public static function make(quiz_settings $quizobj, $timenow, $canignoretimelimits) {
         // The Moodle App refuses a quiz with a rule it does not know. This one restricts nothing, so it keeps out of the way there.
-        if (empty($quizobj->get_quiz()->pace_enabled) || page::is_web_service()) {
+        if (!settings::from_quiz($quizobj->get_quiz()) || page::is_web_service()) {
             return null;
         }
         return new self($quizobj, $timenow);
     }
 
     #[\Override]
+    public function description() {
+        $context = $this->quizobj->get_context();
+        $lines = [];
+        if ($this->shows_plan()) {
+            $url = new moodle_url('/mod/quiz/accessrule/pace/view.php', ['cmid' => $this->quizobj->get_cmid()]);
+            $lines[] = get_string('rule_guide', 'quizaccess_pace') . ' ' . get_string('recorded', 'quizaccess_pace') . ' ' .
+                html_writer::link($url, get_string('rule_change', 'quizaccess_pace'));
+        } else {
+            $lines[] = get_string('recorded', 'quizaccess_pace');
+        }
+        if (has_capability('quizaccess/pace:manage', $context)) {
+            $url = new moodle_url('/mod/quiz/accessrule/pace/plan.php', ['cmid' => $this->quizobj->get_cmid()]);
+            $lines[] = html_writer::link($url, get_string('planlink', 'quizaccess_pace'));
+        }
+        return $lines;
+    }
+
+    /**
+     * Whether students see a plan. Without a time limit there is nothing to divide.
+     *
+     * @return bool
+     */
+    private function shows_plan(): bool {
+        return $this->settings->visible && $this->quiz->timelimit;
+    }
+
+    #[\Override]
+    public function is_preflight_check_required($attemptid) {
+        return $this->shows_plan() && ($attemptid === null || $this->waits_for_start($attemptid));
+    }
+
+    /**
+     * Whether this attempt was only prepared by the scheduled task of the quiz and nobody has seen it yet.
+     *
+     * @param int $attemptid the attempt
+     * @return bool
+     */
+    private function waits_for_start(int $attemptid): bool {
+        global $DB;
+        return $DB->record_exists('quiz_attempts', ['id' => $attemptid, 'state' => quiz_attempt::NOT_STARTED]);
+    }
+
+    #[\Override]
+    public function add_preflight_check_form_fields(preflight_check_form $quizform, MoodleQuickForm $mform, $attemptid) {
+        $seconds = (int) $this->quiz->timelimit;
+        if ($this->quiz->timeclose) {
+            $seconds = max(0, min($seconds, $this->quiz->timeclose - $this->timenow));
+        }
+        choices::add_fields($mform, $this->quizobj, $this->settings, $seconds);
+    }
+
+    #[\Override]
+    public function validate_preflight_check($data, $files, $errors, $attemptid) {
+        // The answers are only complete here. They wait in the session until the attempt exists.
+        choices::keep($this->quiz->id, $data);
+        return $errors;
+    }
+
+    #[\Override]
     public function setup_attempt_page($page) {
-        page::setup($page, $this->quiz);
+        page::setup($page, $this->quizobj, $this->settings);
     }
 
     #[\Override]
     public static function add_settings_form_fields(mod_quiz_mod_form $quizform, MoodleQuickForm $mform) {
-        settings::add_fields($mform, $quizform->get_context());
+        $quiz = $quizform->get_instance() ? $quizform->get_current() : null;
+        settings::add_fields($mform, $quizform->get_context(), $quiz);
     }
 
     #[\Override]
@@ -55,12 +132,14 @@ class quizaccess_pace extends access_rule_base {
     #[\Override]
     public static function delete_settings($quiz) {
         global $DB;
-        $DB->delete_records('quizaccess_pace_time', ['quizid' => $quiz->id]);
-        $DB->delete_records('quizaccess_pace', ['quizid' => $quiz->id]);
+        foreach (['quizaccess_pace_time', 'quizaccess_pace_attempt', 'quizaccess_pace'] as $table) {
+            $DB->delete_records($table, ['quizid' => $quiz->id]);
+        }
     }
 
     #[\Override]
     public static function get_settings_sql($quizid) {
-        return ['pace.enabled AS pace_enabled', 'LEFT JOIN {quizaccess_pace} pace ON pace.quizid = quiz.id', []];
+        $fields = array_map(fn($name) => "pace.$name AS pace_$name", [...settings::FIELDS, 'details']);
+        return [implode(', ', $fields), 'LEFT JOIN {quizaccess_pace} pace ON pace.quizid = quiz.id', []];
     }
 }

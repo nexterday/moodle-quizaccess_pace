@@ -80,7 +80,7 @@ final class rule_test extends pace_testcase {
     }
 
     public function test_nothing_happens_when_the_guide_is_off(): void {
-        $quiz = $this->create_quiz(['pace_enabled' => 0]);
+        $quiz = $this->create_quiz(['pace_preset' => 'off']);
         $attempt = $this->start_attempt($quiz);
         $url = new \moodle_url('/mod/quiz/attempt.php', ['attempt' => $attempt->id]);
         $this->assertSame('', $this->render_guide($quiz, $url));
@@ -115,20 +115,20 @@ final class rule_test extends pace_testcase {
         $roleid = $DB->get_field('role', 'id', ['shortname' => 'editingteacher']);
         $teacher = $this->getDataGenerator()->create_and_enrol($this->course, 'editingteacher');
         $this->setUser($teacher);
-        $data = (object) ['id' => $quiz->id, 'coursemodule' => $quiz->cmid, 'pace_enabled' => 0];
+        $data = (object) ['id' => $quiz->id, 'coursemodule' => $quiz->cmid, 'pace_preset' => 'off'];
         \quizaccess_pace::save_settings($data);
-        $this->assertEquals(0, $DB->get_field('quizaccess_pace', 'enabled', ['quizid' => $quiz->id]));
+        $this->assertSame('off', $DB->get_field('quizaccess_pace', 'preset', ['quizid' => $quiz->id]));
 
         assign_capability('quizaccess/pace:manage', CAP_PROHIBIT, $roleid, \context_course::instance($this->course->id), true);
-        $data->pace_enabled = 1;
+        $data->pace_preset = 'quiet';
         \quizaccess_pace::save_settings($data);
-        $this->assertEquals(0, $DB->get_field('quizaccess_pace', 'enabled', ['quizid' => $quiz->id]));
+        $this->assertSame('off', $DB->get_field('quizaccess_pace', 'preset', ['quizid' => $quiz->id]));
     }
 
     public function test_a_save_without_the_field_changes_nothing(): void {
         global $DB;
         $quiz = $this->create_quiz();
         \quizaccess_pace::save_settings((object) ['id' => $quiz->id, 'coursemodule' => $quiz->cmid]);
-        $this->assertEquals(1, $DB->get_field('quizaccess_pace', 'enabled', ['quizid' => $quiz->id]));
+        $this->assertSame('coach', $DB->get_field('quizaccess_pace', 'preset', ['quizid' => $quiz->id]));
     }
 }

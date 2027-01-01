@@ -18,6 +18,7 @@ namespace quizaccess_pace\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_userlist;
+use core_privacy\local\request\writer;
 use mod_quiz\privacy\quizaccess_provider;
 use mod_quiz\privacy\quizaccess_user_provider;
 use mod_quiz\quiz_settings;
@@ -32,8 +33,12 @@ use mod_quiz\quiz_settings;
  */
 class provider implements
     \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\user_preference_provider,
     quizaccess_provider,
     quizaccess_user_provider {
+    /** @var string[] tables with data of persons */
+    private const TABLES = ['quizaccess_pace_time', 'quizaccess_pace_attempt'];
+
     #[\Override]
     public static function get_metadata(collection $collection): collection {
         $fields = [];
@@ -41,7 +46,29 @@ class provider implements
             $fields[$name] = 'privacy:metadata:time:' . $name;
         }
         $collection->add_database_table('quizaccess_pace_time', $fields, 'privacy:metadata:time');
+        $fields = [];
+        foreach (['quizid', 'attemptid', 'userid', 'checkshare'] as $name) {
+            $fields[$name] = 'privacy:metadata:attempt:' . $name;
+        }
+        $collection->add_database_table('quizaccess_pace_attempt', $fields, 'privacy:metadata:attempt');
+        $collection->add_user_preference('quizaccess_pace_view', 'privacy:metadata:preference:view');
+        $collection->add_user_preference('quizaccess_pace_folded', 'privacy:metadata:preference:folded');
         return $collection;
+    }
+
+    #[\Override]
+    public static function export_user_preferences(int $userid) {
+        foreach (['view', 'folded'] as $name) {
+            $value = get_user_preferences('quizaccess_pace_' . $name, null, $userid);
+            if ($value !== null) {
+                writer::export_user_preference(
+                    'quizaccess_pace',
+                    'quizaccess_pace_' . $name,
+                    $value,
+                    get_string('privacy:metadata:preference:' . $name, 'quizaccess_pace')
+                );
+            }
+        }
     }
 
     #[\Override]
@@ -58,19 +85,32 @@ class provider implements
             unset($row->id);
             $data->times[] = $row;
         }
+        $rows = $DB->get_records(
+            'quizaccess_pace_attempt',
+            ['quizid' => $quiz->get_quizid(), 'userid' => $user->id],
+            'attemptid',
+            'attemptid, checkshare'
+        );
+        if ($rows) {
+            $data->choices = array_values($rows);
+        }
         return $data;
     }
 
     #[\Override]
     public static function delete_quizaccess_data_for_all_users_in_context(quiz_settings $quiz) {
         global $DB;
-        $DB->delete_records('quizaccess_pace_time', ['quizid' => $quiz->get_quizid()]);
+        foreach (self::TABLES as $table) {
+            $DB->delete_records($table, ['quizid' => $quiz->get_quizid()]);
+        }
     }
 
     #[\Override]
     public static function delete_quizaccess_data_for_user(quiz_settings $quiz, \stdClass $user) {
         global $DB;
-        $DB->delete_records('quizaccess_pace_time', ['quizid' => $quiz->get_quizid(), 'userid' => $user->id]);
+        foreach (self::TABLES as $table) {
+            $DB->delete_records($table, ['quizid' => $quiz->get_quizid(), 'userid' => $user->id]);
+        }
     }
 
     #[\Override]
@@ -84,7 +124,9 @@ class provider implements
         if ($cm) {
             [$sql, $params] = $DB->get_in_or_equal($userlist->get_userids(), SQL_PARAMS_NAMED);
             $params['quizid'] = $cm->instance;
-            $DB->delete_records_select('quizaccess_pace_time', "quizid = :quizid AND userid $sql", $params);
+            foreach (self::TABLES as $table) {
+                $DB->delete_records_select($table, "quizid = :quizid AND userid $sql", $params);
+            }
         }
     }
 }

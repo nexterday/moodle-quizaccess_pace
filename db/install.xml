@@ -8,12 +8,38 @@
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="quizid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
-        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="preset" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="off" SEQUENCE="false" COMMENT="off, quiet, coach, figures or own"/>
+        <FIELD NAME="visible" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether students see the guide during the attempt"/>
+        <FIELD NAME="basis" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="marks" SEQUENCE="false" COMMENT="How the time is divided: marks or equal"/>
+        <FIELD NAME="checkshare" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="10" SEQUENCE="false" COMMENT="Percent of the time kept for checking"/>
+        <FIELD NAME="hints" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="hintfactor" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="200" SEQUENCE="false" COMMENT="A hint comes after this percentage of the planned time"/>
+        <FIELD NAME="place" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="top" SEQUENCE="false" COMMENT="top or clock"/>
+        <FIELD NAME="overview" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the marks per section are shown before the start"/>
+        <FIELD NAME="lookback" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="details" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON with the version of the format, weights and milestones by id of the slot"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
         <KEY NAME="quizid" TYPE="foreign-unique" FIELDS="quizid" REFTABLE="quiz" REFFIELDS="id"/>
       </KEYS>
+    </TABLE>
+    <TABLE NAME="quizaccess_pace_attempt" COMMENT="Own share for checking, chosen before the start. Only stored if it differs from the quiz">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="quizid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="attemptid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="checkshare" TYPE="int" LENGTH="3" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="quizid" TYPE="foreign" FIELDS="quizid" REFTABLE="quiz" REFFIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="attemptid" UNIQUE="true" FIELDS="attemptid"/>
+      </INDEXES>
     </TABLE>
     <TABLE NAME="quizaccess_pace_time" COMMENT="Time one person spent on one question of an attempt, as measured by the browser">
       <FIELDS>

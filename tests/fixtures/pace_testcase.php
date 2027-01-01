@@ -18,6 +18,7 @@ namespace quizaccess_pace;
 
 use core_question\local\bank\question_version_status;
 use mod_quiz\quiz_settings;
+use mod_quiz\structure;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -57,16 +58,17 @@ abstract class pace_testcase extends \advanced_testcase {
      *
      * @param array $settings settings of the quiz
      * @param array $marks marks of the questions
+     * @param string[] $sections first slot => name of the section
      * @return \stdClass the quiz, with cmid
      */
-    protected function create_quiz(array $settings = [], array $marks = [1, 2, 3]): \stdClass {
+    protected function create_quiz(array $settings = [], array $marks = [1, 2, 3], array $sections = []): \stdClass {
         global $DB;
         $quiz = $this->getDataGenerator()->create_module('quiz', $settings + [
             'course' => $this->course->id,
             'timelimit' => 3600,
             'grade' => 10,
             'sumgrades' => array_sum($marks),
-            'pace_enabled' => 1,
+            'pace_preset' => 'coach',
         ]);
         /** @var \core_question_generator $generator */
         $generator = $this->getDataGenerator()->get_plugin_generator('core_question');
@@ -77,9 +79,17 @@ abstract class pace_testcase extends \advanced_testcase {
                 'name' => 'Ohm ' . ($i + 1),
                 'status' => question_version_status::QUESTION_STATUS_READY,
             ]);
-            quiz_add_quiz_question($question->id, $quiz, 0, $mark);
+            quiz_add_quiz_question($question->id, $quiz, $i + 1, $mark);
         }
-        quiz_settings::create((int) $quiz->id)->get_grade_calculator()->recompute_quiz_sumgrades();
+        $quizobj = quiz_settings::create((int) $quiz->id);
+        foreach ($sections as $slot => $name) {
+            if ($slot === 1) {
+                $DB->set_field('quiz_sections', 'heading', $name, ['quizid' => $quiz->id]);
+            } else {
+                structure::create_for_quiz($quizobj)->add_section_heading($slot, $name);
+            }
+        }
+        $quizobj->get_grade_calculator()->recompute_quiz_sumgrades();
         $quiz->sumgrades = $DB->get_field('quiz', 'sumgrades', ['id' => $quiz->id]);
         return $quiz;
     }
