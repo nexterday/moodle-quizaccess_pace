@@ -1,0 +1,76 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace quizaccess_pace;
+
+use core_privacy\local\metadata\collection;
+use core_privacy\local\request\approved_userlist;
+use mod_quiz\quiz_settings;
+use PHPUnit\Framework\Attributes\CoversClass;
+use quizaccess_pace\local\time_store;
+use quizaccess_pace\privacy\provider;
+
+defined('MOODLE_INTERNAL') || die();
+
+global $CFG;
+require_once($CFG->dirroot . '/mod/quiz/accessrule/pace/tests/fixtures/pace_testcase.php');
+
+/**
+ * Tests of the privacy provider.
+ *
+ * @package    quizaccess_pace
+ * @category   test
+ * @copyright  2027 Nexterday {@link https://github.com/nexterday}
+ * @author     Nexterday
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+#[CoversClass(provider::class)]
+final class privacy_test extends pace_testcase {
+    public function test_all_columns_are_declared_with_a_text(): void {
+        global $DB;
+        $declared = [];
+        foreach (provider::get_metadata(new collection('quizaccess_pace'))->get_collection() as $item) {
+            $this->assertTrue(get_string_manager()->string_exists($item->get_summary(), 'quizaccess_pace'));
+            foreach ($item->get_privacy_fields() ?? [] as $name => $text) {
+                $declared[] = $name;
+                $this->assertTrue(get_string_manager()->string_exists($text, 'quizaccess_pace'), $text);
+            }
+        }
+        $this->assertEqualsCanonicalizing(array_diff(array_keys($DB->get_columns('quizaccess_pace_time')), ['id']), $declared);
+    }
+
+    public function test_export_and_deletion_concern_one_person(): void {
+        $quiz = $this->create_quiz();
+        $attempts = [];
+        foreach ([10, 20, 30] as $seconds) {
+            $attempts[] = $attempt = $this->start_attempt($quiz);
+            time_store::record($attempt, "1:$seconds:1", $attempt->timestart + 60);
+        }
+        $quizobj = quiz_settings::create((int) $quiz->id);
+        $data = provider::export_quizaccess_user_data($quizobj, (object) ['id' => $attempts[0]->userid]);
+        $this->assertCount(1, $data->times);
+        $this->assertEquals(10, $data->times[0]->seconds);
+
+        provider::delete_quizaccess_data_for_user($quizobj, (object) ['id' => $attempts[0]->userid]);
+        $this->assertSame([], time_store::get($attempts[0]->id));
+        $context = \context_module::instance($quiz->cmid);
+        provider::delete_quizaccess_data_for_users(new approved_userlist($context, 'mod_quiz', [$attempts[1]->userid]));
+        $this->assertSame([], time_store::get($attempts[1]->id));
+        $this->assertNotSame([], time_store::get($attempts[2]->id));
+        provider::delete_quizaccess_data_for_all_users_in_context($quizobj);
+        $this->assertSame([], time_store::get($attempts[2]->id));
+    }
+}
