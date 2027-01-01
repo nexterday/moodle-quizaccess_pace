@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">A tenth of the time is kept for checking. When it begins, the questions without an answer are listed, here 3 and 8, and the flagged ones, here 5. A click opens them.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="98" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 before</text>
+<text x="20" y="89" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Time</text>
+<path d="M66 84h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M66 84h148" fill="none" stroke="#1f2328" stroke-width="7"/>
+<text x="20" y="113" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Work</text>
+<path d="M66 108h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M66 108h126" fill="none" stroke="#0f766e" stroke-width="7"/>
+<path d="M228 75v42" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="20" y="160" font-size="15" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">still working</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The mark on the line is</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">the time for checking.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="129" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 it begins</text>
+<text x="326" y="89" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Time</text>
+<path d="M372 84h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M372 84h162" fill="none" stroke="#1f2328" stroke-width="7"/>
+<text x="326" y="113" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Work</text>
+<path d="M372 108h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M372 108h144" fill="none" stroke="#0f766e" stroke-width="7"/>
+<path d="M534 75v42" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="326" y="146" font-size="15" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">Without an answer:</text>
+<rect x="326" y="156" width="29" height="29" rx="5" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="340.5" y="176" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="362" y="156" width="29" height="29" rx="5" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="376.5" y="176" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">8</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">What is still empty</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">is one click away.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="119" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 the rest</text>
+<text x="632" y="89" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Time</text>
+<path d="M678 84h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M678 84h175" fill="none" stroke="#1f2328" stroke-width="7"/>
+<text x="632" y="113" font-size="14" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Work</text>
+<path d="M678 108h180" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M678 108h180" fill="none" stroke="#0f766e" stroke-width="7"/>
+<path d="M840 75v42" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="632" y="146" font-size="15" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">Flagged:</text>
+<rect x="632" y="156" width="29" height="29" rx="5" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="646.5" y="176" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">5</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Flagged questions are</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">on the same list.</text>
+</g>
+</svg>

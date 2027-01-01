@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">An example of the figures for teachers: for each question the middle half of the people and the planned time, question 6 takes much longer than planned. 9 of 84 people ran out of time. A limit of 55 minutes would have been enough for nine of ten.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="160" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 per question</text>
+<text x="20" y="77" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">4</text>
+<path d="M52 72H92" fill="none" stroke="#5eead4" stroke-width="7"/>
+<path d="M68 61v22" fill="none" stroke="#5eead4" stroke-width="5"/>
+<path d="M78 61v22" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text x="20" y="113" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">5</text>
+<path d="M102 108H152" fill="none" stroke="#5eead4" stroke-width="7"/>
+<path d="M124 97v22" fill="none" stroke="#5eead4" stroke-width="5"/>
+<path d="M112 97v22" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text x="20" y="149" font-size="15" font-weight="700" fill="#9198a1" text-anchor="start" xml:space="preserve">6</text>
+<path d="M162 144H252" fill="none" stroke="#5eead4" stroke-width="7"/>
+<path d="M202 133v22" fill="none" stroke="#5eead4" stroke-width="5"/>
+<path d="M120 133v22" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Question 6 takes longer</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">than its marks say.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="140" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 too short?</text>
+<text x="450" y="112" font-size="30" font-weight="700" fill="#e6edf3" text-anchor="middle" xml:space="preserve">9 of 84</text>
+<text x="450" y="144" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">ran out of time</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">No names, only the</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">number of people.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="129" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 next time</text>
+<text x="756" y="112" font-size="30" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">55 min</text>
+<text x="756" y="144" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">enough for 9 of 10</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">A suggestion. It changes</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">nothing by itself.</text>
+</g>
+</svg>

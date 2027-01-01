@@ -38,6 +38,12 @@ foreach (['attempt_updated', 'attempt_autosaved', 'attempt_submitted', 'attempt_
 }
 
 $observers[] = [
+    'eventname' => '\\core\\event\\course_reset_ended',
+    'callback' => '\\quizaccess_pace\\local\\observer::course_reset',
+    'internal' => false,
+];
+
+$observers[] = [
     'eventname' => '\\mod_quiz\\event\\attempt_deleted',
     'callback' => '\\quizaccess_pace\\local\\observer::attempt_deleted',
     'internal' => false,

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">A student has used 45 of 60 minutes and done half of the work. The teacher adds 30 minutes. Now half of the time is used, and the student is on course.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="98" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 behind</text>
+<text x="20" y="89" font-size="14" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">Time</text>
+<path d="M66 84h180" fill="none" stroke="#6e7681" stroke-width="2"/>
+<path d="M66 84h135" fill="none" stroke="#e6edf3" stroke-width="7"/>
+<text x="20" y="113" font-size="14" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">Work</text>
+<path d="M66 108h180" fill="none" stroke="#6e7681" stroke-width="2"/>
+<path d="M66 108h90" fill="none" stroke="#5eead4" stroke-width="7"/>
+<path d="M228 75v42" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text x="20" y="160" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">60 minutes</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Three quarters used,</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">half done.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="129" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 more time</text>
+<text x="450" y="96" font-size="15" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">teacher</text>
+<rect x="370" y="112" width="160" height="30" rx="5" fill="none" stroke="#5eead4" stroke-width="2"/>
+<text x="450.0" y="132" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">+ 30 minutes</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">An override of the quiz,</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">as always.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="129" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 on course</text>
+<text x="632" y="89" font-size="14" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">Time</text>
+<path d="M678 84h180" fill="none" stroke="#6e7681" stroke-width="2"/>
+<path d="M678 84h90" fill="none" stroke="#e6edf3" stroke-width="7"/>
+<text x="632" y="113" font-size="14" font-weight="400" fill="#9198a1" text-anchor="start" xml:space="preserve">Work</text>
+<path d="M678 108h180" fill="none" stroke="#6e7681" stroke-width="2"/>
+<path d="M678 108h90" fill="none" stroke="#5eead4" stroke-width="7"/>
+<path d="M840 75v42" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text x="632" y="160" font-size="15" font-weight="700" fill="#5eead4" text-anchor="start" xml:space="preserve">90 minutes</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The plan stretches</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">during the attempt.</text>
+</g>
+</svg>

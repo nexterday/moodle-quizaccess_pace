@@ -56,4 +56,11 @@ class observer {
         $DB->delete_records('quizaccess_pace_time', ['attemptid' => $event->objectid]);
         $DB->delete_records('quizaccess_pace_attempt', ['attemptid' => $event->objectid]);
     }
+
+    /**
+     * A course was reset. The quiz deletes its attempts there without an event for each of them.
+     */
+    public static function course_reset(): void {
+        time_store::delete_orphans();
+    }
 }
