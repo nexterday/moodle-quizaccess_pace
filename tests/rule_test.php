@@ -20,6 +20,7 @@ use core\hook\output\before_footer_html_generation;
 use mod_quiz\quiz_settings;
 use PHPUnit\Framework\Attributes\CoversClass;
 use quizaccess_pace\local\page;
+use quizaccess_pace\local\plan;
 use quizaccess_pace\local\settings;
 use quizaccess_pace\local\time_store;
 
@@ -68,6 +69,64 @@ final class rule_test extends pace_testcase {
         $this->assertStringContainsString('&quot;2&quot;:[25,1]', $html);
         foreach (['summary', 'review', 'view'] as $name) {
             $this->assertSame('', $this->render_guide($quiz, new \moodle_url("/mod/quiz/$name.php", ['attempt' => $attempt->id])));
+        }
+    }
+
+    /**
+     * Data of the script on the page of an attempt.
+     *
+     * @param \stdClass $quiz the quiz
+     * @param \stdClass $attempt the attempt
+     * @return array
+     */
+    private function get_config(\stdClass $quiz, \stdClass $attempt): array {
+        $html = $this->render_guide($quiz, new \moodle_url('/mod/quiz/attempt.php', ['attempt' => $attempt->id]));
+        $this->assertSame(1, preg_match('/data-config="([^"]*)"/', $html, $matches));
+        return json_decode(html_entity_decode($matches[1]), true);
+    }
+
+    public function test_the_script_gets_plan_and_time(): void {
+        global $DB;
+        $quiz = $this->create_quiz(['pace_preset' => 'coach'], [1, 2]);
+        $ids = array_keys(plan::get_slots($quiz->id));
+        settings::save_details($quiz->id, [], [$ids[0] => 50]);
+        $attempt = $this->start_attempt($quiz, time() - 600);
+        $config = $this->get_config($quiz, $attempt);
+        $this->assertEqualsWithDelta([1 => 0.5, 0.4], $config['parts'], 1e-9);
+        $this->assertSame([['slot' => 1, 'part' => 0.5]], $config['milestones']);
+        $this->assertEqualsWithDelta(600, $config['elapsed'], 5);
+        $this->assertEqualsWithDelta(3000, $config['left'], 5);
+        $this->assertSame([2, true, 'lines', false, 'top'], [
+            $config['hintfactor'], $config['free'], $config['view'], $config['folded'], $config['place'],
+        ]);
+
+        // Extra time and an own share for checking change the next page.
+        $DB->insert_record('quiz_overrides', ['quiz' => $quiz->id, 'userid' => $attempt->userid, 'timelimit' => 5400]);
+        $DB->insert_record('quizaccess_pace_attempt', [
+            'quizid' => $quiz->id,
+            'attemptid' => $attempt->id,
+            'userid' => $attempt->userid,
+            'checkshare' => 20,
+        ]);
+        $config = $this->get_config($quiz, $attempt);
+        $this->assertEqualsWithDelta(4800, $config['left'], 5);
+        $this->assertSame(0.2, $config['check']);
+    }
+
+    public function test_the_closing_date_ends_the_plan(): void {
+        $quiz = $this->create_quiz(['timeclose' => time() + 900]);
+        $this->assertEqualsWithDelta(900, $this->get_config($quiz, $this->start_attempt($quiz))['left'], 5);
+    }
+
+    public function test_only_the_times_are_there_when_nobody_sees_the_guide(): void {
+        foreach ([['pace_preset' => 'figures'], ['timelimit' => 0], []] as $case) {
+            $quiz = $this->create_quiz($case);
+            $attempt = $this->start_attempt($quiz);
+            if (!$case) {
+                set_user_preference('quizaccess_pace_view', 'off');
+            }
+            $this->assertSame(['attempt', 'times'], array_keys($this->get_config($quiz, $attempt)));
+            $this->setAdminUser();
         }
     }
 

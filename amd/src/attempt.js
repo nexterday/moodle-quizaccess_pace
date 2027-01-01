@@ -22,23 +22,9 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Guide from 'quizaccess_pace/guide';
 import Meter from 'quizaccess_pace/meter';
-
-const SELECTORS = {
-    root: '#quizaccess_pace',
-    form: '#responseform',
-    question: '#responseform .que[id^="question-"]',
-};
-
-/**
- * The questions of this page.
- *
- * @returns {Array} objects with slot and element
- */
-const getQuestions = () => [...document.querySelectorAll(SELECTORS.question)].map(element => ({
-    slot: Number(element.id.split('-').pop()),
-    element,
-}));
+import * as Questions from 'quizaccess_pace/questions';
 
 /**
  * How many pixels of an element are inside of the window.
@@ -95,23 +81,51 @@ const followQuestion = questions => {
 };
 
 /**
- * Starts the guide.
+ * Places the guide. Below the clock it stays in view, so it has to know how much room the clock takes.
+ *
+ * @param {HTMLElement} root element of the guide
+ * @param {HTMLFormElement} form the form of the attempt
+ */
+const place = (root, form) => {
+    form.before(root);
+    const clock = document.getElementById('quiz-timer-wrapper');
+    if (clock && root.classList.contains('quizaccess_pace-clock')) {
+        const top = (parseFloat(getComputedStyle(clock).top) || 0) + clock.offsetHeight;
+        root.style.setProperty('--quizaccess-pace-top', `${top}px`);
+    }
+};
+
+/**
+ * Starts measuring, and the guide if this person wants to see it.
  */
 export const init = () => {
-    const root = document.querySelector(SELECTORS.root);
-    const form = document.querySelector(SELECTORS.form);
-    const questions = getQuestions();
+    const root = document.getElementById('quizaccess_pace');
+    const form = document.getElementById('responseform');
+    const questions = Questions.getQuestions();
     if (!root || !form || !questions.length) {
         return;
     }
-    form.before(root);
     const config = JSON.parse(root.dataset.config);
     const meter = new Meter(config.times, Date.now());
     const field = addField(form);
     const currentSlot = followQuestion(questions);
+    let guide = null;
+    if (config.parts && Questions.hasNavigation()) {
+        place(root, form);
+        ['input', 'change'].forEach(name => form.addEventListener(name, event => {
+            const question = questions.find(({element}) => element.contains(event.target));
+            if (question && !event.target.closest('.questionflag')) {
+                Questions.touch(question.slot);
+            }
+        }));
+        guide = new Guide(root, config, meter);
+        guide.update(currentSlot());
+    }
     window.setInterval(() => {
-        meter.tick(currentSlot(), Date.now(), document.visibilityState === 'visible');
+        const slot = currentSlot();
+        meter.tick(slot, Date.now(), document.visibilityState === 'visible');
         // Written on every tick: when the time is over, the quiz sends the form without any event that could be caught.
         field.value = meter.serialise();
+        guide?.update(slot);
     }, 1000);
 };

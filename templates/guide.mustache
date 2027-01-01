@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_pace/guide
+
+    The pace guide during an attempt. Hidden until the script has moved it above the questions.
+
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "place": "top",
+        "view": "lines",
+        "config": "{}",
+        "notches": [{"position": "40"}],
+        "checkstart": "90",
+        "check": "10",
+        "free": true
+    }
+}}
+<section id="quizaccess_pace" class="quizaccess_pace quizaccess_pace-{{place}}" aria-label="{{#str}}preset, quizaccess_pace{{/str}}" data-view="{{view}}" data-config="{{config}}" hidden>
+    <div class="quizaccess_pace-bar">
+        <div class="quizaccess_pace-lines" data-region="lines" role="img">
+            <span class="quizaccess_pace-label">{{#str}}line_time, quizaccess_pace{{/str}}</span>
+            <span class="quizaccess_pace-track">
+                <span class="quizaccess_pace-checking" style="inset-inline-start: {{checkstart}}%; width: {{check}}%"></span>
+                {{#notches}}<span class="quizaccess_pace-notch" style="inset-inline-start: {{position}}%"></span>{{/notches}}
+                <span class="quizaccess_pace-line" data-line="time"></span>
+            </span>
+            <span class="quizaccess_pace-label">{{#str}}line_work, quizaccess_pace{{/str}}</span>
+            <span class="quizaccess_pace-track">
+                {{#notches}}<span class="quizaccess_pace-notch" style="inset-inline-start: {{position}}%"></span>{{/notches}}
+                <span class="quizaccess_pace-line" data-line="work"></span>
+            </span>
+        </div>
+        <p class="quizaccess_pace-sentence" data-region="sentence"></p>
+        <button type="button" class="btn btn-link btn-sm" data-action="details" aria-expanded="false" aria-controls="quizaccess_pace-details">
+            {{#str}}details, quizaccess_pace{{/str}}
+        </button>
+        <button type="button" class="quizaccess_pace-fold" data-action="fold" aria-expanded="true" aria-label="{{#str}}fold, quizaccess_pace{{/str}}"
+            title="{{#str}}fold, quizaccess_pace{{/str}}"><span></span></button>
+    </div>
+    <div class="quizaccess_pace-details" id="quizaccess_pace-details" data-region="details" hidden>
+        <ul></ul>
+        {{#free}}<button type="button" class="btn btn-outline-secondary btn-sm" data-action="later">{{#str}}later, quizaccess_pace{{/str}}</button>{{/free}}
+    </div>
+    <div class="quizaccess_pace-message" data-region="message" role="status"></div>
+</section>

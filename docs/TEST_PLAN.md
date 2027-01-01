@@ -22,3 +22,17 @@ Written together with the plugin. Setup, test data and the figures of the last c
 - [ ] TP-16 Student: open the address of the page "Weights and milestones". No permission.
 - [ ] TP-17 Student: choose "Nothing" under "Change what you see". The choice is still there in another quiz.
 - [ ] TP-18 Administrator: lock the site default. Teachers see the field but cannot change it.
+
+## During the attempt
+
+- [ ] TP-20 Student, 60 minutes: after 15 minutes with three short questions answered, the line "Work" is shorter than "Time". "Details" says how far behind, and when the time for checking begins.
+- [ ] TP-21 Student: fold the guide, open the next page. It is still a dot, also in the next quiz.
+- [ ] TP-22 Student, preset Coach: stay on a question for more than twice its planned time without typing. One hint appears. Reload the page: it does not come again.
+- [ ] TP-23 Student: keep typing past that moment. The hint waits until four seconds after the last key.
+- [ ] TP-24 Student: press "Flag it and go on". The question is flagged and the next open one is on the screen.
+- [ ] TP-25 Student: wait for the time for checking. The list shows the questions without an answer and the flagged ones, and a click opens them.
+- [ ] TP-26 Teacher adds 30 minutes for a student during the attempt. With the next autosave the line "Time" gets shorter.
+- [ ] TP-27 Quiz in order: no "Flag it and go on", and the list for checking has no buttons.
+- [ ] TP-28 Student, "Only when the time for checking begins": nothing is on the screen before that.
+- [ ] TP-29 Screen reader: the hint and the list are read once, and nothing else speaks up.
+- [ ] TP-30 Place "Always in view": scroll down on a phone. Clock and guide stay, and the question below is still readable.

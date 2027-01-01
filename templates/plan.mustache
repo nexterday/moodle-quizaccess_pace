@@ -71,14 +71,16 @@
                 <th scope="row"><span class="quizaccess_pace-number">{{number}}</span> {{{name}}}</th>
                 <td data-label="{{#str}}marks, quizaccess_pace{{/str}}">{{marks}}</td>
                 <td data-label="{{#str}}weight, quizaccess_pace{{/str}}">
-                    <input type="text" inputmode="decimal" maxlength="7" name="weight[{{id}}]" value="{{weight}}" placeholder="{{default}}"
-                        class="form-control {{#weighterror}}is-invalid{{/weighterror}}" aria-label="{{#str}}weight_of, quizaccess_pace, {{number}}{{/str}}"
+                    <label class="visually-hidden" for="quizaccess_pace-w{{id}}">{{#str}}weight_of, quizaccess_pace, {{number}}{{/str}}</label>
+                    <input type="text" id="quizaccess_pace-w{{id}}" inputmode="decimal" maxlength="7" name="weight[{{id}}]" value="{{weight}}" placeholder="{{default}}"
+                        class="form-control {{#weighterror}}is-invalid{{/weighterror}}"
                         {{#weighterror}}aria-invalid="true" aria-describedby="quizaccess_pace-weight{{id}}"{{/weighterror}}>
                     {{#weighterror}}<div class="invalid-feedback" id="quizaccess_pace-weight{{id}}">{{weighterror}}</div>{{/weighterror}}
                 </td>
                 <td data-label="{{#str}}milestone, quizaccess_pace{{/str}}">
-                    <input type="text" inputmode="numeric" maxlength="2" name="by[{{id}}]" value="{{by}}"
-                        class="form-control {{#byerror}}is-invalid{{/byerror}}" aria-label="{{#str}}milestone_of, quizaccess_pace, {{number}}{{/str}}"
+                    <label class="visually-hidden" for="quizaccess_pace-b{{id}}">{{#str}}milestone_of, quizaccess_pace, {{number}}{{/str}}</label>
+                    <input type="text" id="quizaccess_pace-b{{id}}" inputmode="numeric" maxlength="2" name="by[{{id}}]" value="{{by}}"
+                        class="form-control {{#byerror}}is-invalid{{/byerror}}"
                         {{#byerror}}aria-invalid="true" aria-describedby="quizaccess_pace-by{{id}}"{{/byerror}}>
                     {{#byerror}}<div class="invalid-feedback" id="quizaccess_pace-by{{id}}">{{byerror}}</div>{{/byerror}}
                 </td>

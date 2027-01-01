@@ -5,6 +5,9 @@ numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Two lines during the attempt, time used and work done, with details on request. They can be folded to a dot.
+- One hint when a question takes far longer than planned, with "Flag it and go on".
+- When the time for checking begins: the questions without an answer and the flagged ones as a short list.
 - Presets Quiet, Coach and Only figures, own settings, and a site default that can be locked.
 - Time plan from the marks, with another weight for single questions and milestones on a page of its own.
 - Before the start: marks and planned time per section, the share of time kept for checking, where to begin, and how much to
