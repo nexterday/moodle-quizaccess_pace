@@ -78,7 +78,7 @@ Not tested: real courses, a real phone, a screen reader used by a person. The nu
 
 | | |
 | --- | --- |
-| Checks | [Runs on GitHub](https://github.com/nexterday/moodle-quizaccess_pace/actions/workflows/ci.yml) |
-| Release | [Releases](https://github.com/nexterday/moodle-quizaccess_pace/releases), [changes](CHANGELOG.md) |
+| Checks | [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_pace/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_pace/actions/workflows/ci.yml) |
+| Release | [![Latest release](https://img.shields.io/github/v/release/nexterday/moodle-quizaccess_pace?include_prereleases&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_pace/releases), [changes](CHANGELOG.md) |
 | Moodle | 5.0, 5.1, 5.2, 5.3 |
 | Licence | [GPL 3.0 or later](LICENSE) |
