@@ -70,6 +70,10 @@ class quizaccess_pace extends access_rule_base {
         if ($url) {
             $lines[] = html_writer::link($url, get_string('lookback_newest', 'quizaccess_pace'));
         }
+        if (has_capability('quizaccess/pace:viewreport', $context)) {
+            $url = new moodle_url('/mod/quiz/accessrule/pace/report.php', ['cmid' => $this->quizobj->get_cmid()]);
+            $lines[] = html_writer::link($url, get_string('report', 'quizaccess_pace'));
+        }
         if (has_capability('quizaccess/pace:manage', $context)) {
             $url = new moodle_url('/mod/quiz/accessrule/pace/plan.php', ['cmid' => $this->quizobj->get_cmid()]);
             $lines[] = html_writer::link($url, get_string('planlink', 'quizaccess_pace'));
