@@ -44,3 +44,14 @@ Written together with the plugin. Setup, test data and the figures of the last c
 - [ ] TP-42 Student: open the address of somebody else's look back. It is refused, and so is the own one while the attempt is running.
 - [ ] TP-43 Tutor in a quiz with separate groups: the look back opens for the own group only.
 - [ ] TP-44 Student who leaves an essay empty: the mark is 0. With an answer it says "not marked yet" until somebody marks it.
+
+## Figures for teachers
+
+- [ ] TP-50 Teacher, quiz with 300 finished attempts: "Time per question" opens in about a second. A question with a median far above the plan carries "Takes much longer than planned".
+- [ ] TP-51 Quiz with four finished attempts: a sentence says why there are no figures. The same for a group of four, and in the download.
+- [ ] TP-52 Tutor in a quiz with separate groups: only the own group counts, also with the id of another group in the address. Without a group the page is refused.
+- [ ] TP-53 Student: the address of the page is refused.
+- [ ] TP-54 Twelve of 300 people have 50% extra time. They are not part of the suggested time limit, and count as out of time only when their own time was over.
+- [ ] TP-55 More than one of ten ran out of time: no suggestion, but a sentence that the limit was short.
+- [ ] TP-56 Download as CSV and Excel: a question called `=1+1` arrives as text, one called `U & I < 5` without codes.
+- [ ] TP-57 Second attempts of the same people change nothing.

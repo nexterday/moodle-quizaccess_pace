@@ -1,0 +1,94 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_pace/report
+
+    Time per question over all people, and whether the time limit was enough.
+
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "enough": true,
+        "minimum": 5,
+        "people": 84,
+        "hasplan": true,
+        "ranout": 9,
+        "usual": 80,
+        "need": "52 minutes",
+        "suggestion": "55 minutes",
+        "tooshort": false,
+        "questions": [
+            {"number": "1", "name": "Voltage across R2", "mark": "1.00", "hasfigures": true, "middle": "2:10", "low": "1:30", "high": "3:05",
+                "planned": "2:09", "long": false, "barstart": 10, "barwidth": 12, "middleat": 15, "plannedat": 15},
+            {"number": "2", "name": "Gain of the amplifier", "mark": "2.00", "hasfigures": true, "middle": "9:10", "low": "6:30", "high": "13:05",
+                "planned": "4:20", "long": true, "barstart": 50, "barwidth": 50, "middleat": 70, "plannedat": 33}
+        ]
+    }
+}}
+{{^enough}}
+<p>{{#str}}report_few, quizaccess_pace, {{minimum}}{{/str}}</p>
+{{/enough}}
+{{#enough}}
+<p>{{#str}}report_intro, quizaccess_pace, {{people}}{{/str}}</p>
+<ul>
+    <li>{{#str}}report_ranout, quizaccess_pace, {"ranout": "{{ranout}}", "people": "{{people}}"}{{/str}}</li>
+    {{#need}}
+    {{#tooshort}}<li>{{#str}}report_tooshort, quizaccess_pace{{/str}}</li>{{/tooshort}}
+    {{^tooshort}}<li>{{#str}}report_suggestion, quizaccess_pace, {"need": {{#quote}}{{need}}{{/quote}}, "suggestion": {{#quote}}{{suggestion}}{{/quote}}, "usual": "{{usual}}"}{{/str}}</li>{{/tooshort}}
+    {{/need}}
+</ul>
+<table class="table quizaccess_pace-report">
+    <caption class="visually-hidden">{{#str}}lookback_caption, quizaccess_pace{{/str}}</caption>
+    <thead>
+        <tr>
+            <th scope="col">{{#str}}question{{/str}}</th>
+            <th scope="col" class="text-end">{{#str}}marks, quizaccess_pace{{/str}}</th>
+            <th scope="col" class="quizaccess_pace-bars"><span class="visually-hidden">{{#str}}report_bars, quizaccess_pace{{/str}}</span></th>
+            <th scope="col" class="text-end">{{#str}}middle, quizaccess_pace{{/str}}</th>
+            <th scope="col" class="text-end">{{#str}}spread, quizaccess_pace{{/str}}</th>
+            {{#hasplan}}<th scope="col" class="text-end">{{#str}}planned, quizaccess_pace{{/str}}</th>{{/hasplan}}
+        </tr>
+    </thead>
+    <tbody>
+        {{#questions}}
+        <tr>
+            <th scope="row"><span class="quizaccess_pace-number">{{number}}</span> {{{name}}}
+                {{#long}}<div class="quizaccess_pace-note">{{#str}}report_long, quizaccess_pace{{/str}}</div>{{/long}}</th>
+            <td class="text-end" data-label="{{#str}}marks, quizaccess_pace{{/str}}">{{mark}}</td>
+            {{#hasfigures}}
+            <td class="quizaccess_pace-bars" aria-hidden="true"><div class="quizaccess_pace-range">
+                <span class="quizaccess_pace-box" style="inset-inline-start: {{barstart}}%; width: {{barwidth}}%"></span>
+                <span class="quizaccess_pace-middle" style="inset-inline-start: {{middleat}}%"></span>
+                {{#hasplan}}<span class="quizaccess_pace-plan-at" style="inset-inline-start: {{plannedat}}%"></span>{{/hasplan}}
+            </div></td>
+            <td class="text-end" data-label="{{#str}}middle, quizaccess_pace{{/str}}">{{middle}}</td>
+            <td class="text-end text-nowrap" data-label="{{#str}}spread, quizaccess_pace{{/str}}">{{#str}}fromto, quizaccess_pace, {"low": "{{low}}", "high": "{{high}}"}{{/str}}</td>
+            {{/hasfigures}}
+            {{^hasfigures}}
+            <td class="quizaccess_pace-bars" aria-hidden="true"></td>
+            <td class="text-end" data-label="{{#str}}middle, quizaccess_pace{{/str}}">{{#str}}toofew, quizaccess_pace{{/str}}</td>
+            <td class="text-end text-nowrap" data-label="{{#str}}spread, quizaccess_pace{{/str}}">{{#str}}toofew, quizaccess_pace{{/str}}</td>
+            {{/hasfigures}}
+            {{#hasplan}}<td class="text-end" data-label="{{#str}}planned, quizaccess_pace{{/str}}">{{planned}}</td>{{/hasplan}}
+        </tr>
+        {{/questions}}
+    </tbody>
+</table>
+<p class="quizaccess_pace-note">{{#str}}report_legend, quizaccess_pace{{/str}}</p>
+{{/enough}}
