@@ -73,8 +73,59 @@ class page {
         self::$config = [
             'attempt' => (int) $attempt->id,
             'times' => (object) time_store::get($attempt->id),
-        ];
+        ] + self::get_guide($page, $quizobj, $settings, $attempt);
         $page->requires->js_call_amd('quizaccess_pace/attempt', 'init');
+    }
+
+    /**
+     * What the guide needs beside the times.
+     *
+     * @param \moodle_page $page the page
+     * @param quiz_settings $quizobj the quiz, with overrides of the person
+     * @param \stdClass $settings settings of the guide
+     * @param \stdClass $attempt row of quiz_attempts
+     * @return array empty if this person gets no guide
+     */
+    private static function get_guide(
+        \moodle_page $page,
+        quiz_settings $quizobj,
+        \stdClass $settings,
+        \stdClass $attempt
+    ): array {
+        $quiz = $quizobj->get_quiz();
+        $view = choices::get_view();
+        if (!$settings->visible || !$quiz->timelimit || $view === 'off') {
+            return [];
+        }
+        $end = $attempt->timestart + $quiz->timelimit;
+        if ($quiz->timeclose) {
+            $end = min($end, $quiz->timeclose);
+        }
+        $now = time();
+        $plan = plan::create($quiz, $settings, plan::get_slots($quiz->id), choices::get_check_share($attempt->id));
+        // With these in the page, the script has all texts without a request.
+        $page->requires->strings_for_js([
+            'checking', 'checking_flagged', 'checking_nothing', 'checking_nothing_inorder', 'checking_open', 'close',
+            'detail_ahead', 'detail_behind', 'detail_check', 'detail_milestone', 'detail_milestone_passed', 'detail_page',
+            'fold', 'goon', 'hint', 'hint_inorder', 'later', 'lessthanaminute', 'minutes', 'oneminute', 'opennumber',
+            'state_ahead', 'state_behind', 'state_even', 'state_finished', 'unfold',
+        ], 'quizaccess_pace');
+        return [
+            'elapsed' => max(0, $now - $attempt->timestart),
+            'left' => $end - $now,
+            'parts' => (object) $plan->parts,
+            'check' => $plan->check,
+            'milestones' => array_map(
+                fn($slot, $part) => ['slot' => $slot, 'part' => $part],
+                array_keys($plan->notches),
+                $plan->notches
+            ),
+            'hintfactor' => $settings->hints ? $settings->hintfactor / 100 : 0,
+            'free' => $quiz->navmethod === QUIZ_NAVMETHOD_FREE,
+            'place' => $settings->place,
+            'view' => $view,
+            'folded' => (bool) get_user_preferences('quizaccess_pace_folded', 0),
+        ];
     }
 
     /**
@@ -86,10 +137,18 @@ class page {
         if (self::$config === null) {
             return;
         }
-        $hook->add_html(\html_writer::div('', 'quizaccess_pace', [
-            'id' => 'quizaccess_pace',
-            'hidden' => 'hidden',
-            'data-config' => json_encode(self::$config),
+        $check = self::$config['check'] ?? 0;
+        $hook->add_html($hook->renderer->render_from_template('quizaccess_pace/guide', [
+            'config' => json_encode(self::$config),
+            'place' => self::$config['place'] ?? 'top',
+            'view' => self::$config['view'] ?? 'off',
+            'check' => $check * 100,
+            'checkstart' => (1 - $check) * 100,
+            'free' => self::$config['free'] ?? false,
+            'notches' => array_map(
+                fn($milestone) => ['position' => round($milestone['part'] * 100, 2)],
+                self::$config['milestones'] ?? []
+            ),
         ]));
         self::$config = null;
     }
