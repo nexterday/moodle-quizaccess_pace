@@ -36,3 +36,11 @@ Written together with the plugin. Setup, test data and the figures of the last c
 - [ ] TP-28 Student, "Only when the time for checking begins": nothing is on the screen before that.
 - [ ] TP-29 Screen reader: the hint and the list are read once, and nothing else speaks up.
 - [ ] TP-30 Place "Always in view": scroll down on a phone. Clock and guide stay, and the question below is still readable.
+
+## Look back
+
+- [ ] TP-40 Student, preset Coach: submit, then follow "Look back" on the review page. The times match what happened, with the plan beside them.
+- [ ] TP-41 Student, marks switched off in the review options: the times are there, the marks are not. The same while the grade is hidden in the gradebook.
+- [ ] TP-42 Student: open the address of somebody else's look back. It is refused, and so is the own one while the attempt is running.
+- [ ] TP-43 Tutor in a quiz with separate groups: the look back opens for the own group only.
+- [ ] TP-44 Student who leaves an essay empty: the mark is 0. With an answer it says "not marked yet" until somebody marks it.

@@ -17,6 +17,7 @@
 namespace quizaccess_pace\local;
 
 use core\hook\output\before_footer_html_generation;
+use mod_quiz\quiz_attempt;
 use mod_quiz\quiz_settings;
 
 /**
@@ -34,6 +35,9 @@ use mod_quiz\quiz_settings;
 class page {
     /** @var array|null what the script of this page gets, null on all other pages */
     private static ?array $config = null;
+
+    /** @var \moodle_url|null page with the times of the reviewed attempt */
+    private static ?\moodle_url $lookback = null;
 
     /** @var bool|null answer for unit tests, which cannot change the constant of Moodle */
     private static ?bool $webservice = null;
@@ -59,7 +63,13 @@ class page {
     public static function setup(\moodle_page $page, quiz_settings $quizobj, \stdClass $settings): void {
         global $DB, $USER;
         self::$config = null;
-        if (!str_ends_with($page->url->get_path(), '/mod/quiz/attempt.php')) {
+        self::$lookback = null;
+        $path = $page->url->get_path();
+        if (str_ends_with($path, '/mod/quiz/review.php')) {
+            $lookback = new lookback(quiz_attempt::create((int) $page->url->param('attempt')), $settings);
+            self::$lookback = $lookback->is_allowed() ? lookback::url((int) $page->url->param('attempt')) : null;
+        }
+        if (!str_ends_with($path, '/mod/quiz/attempt.php')) {
             return;
         }
         $attempt = $DB->get_record('quiz_attempts', ['id' => (int) $page->url->param('attempt'), 'quiz' => $quizobj->get_quizid()]);
@@ -134,6 +144,11 @@ class page {
      * @param before_footer_html_generation $hook the hook
      */
     public static function print_guide(before_footer_html_generation $hook): void {
+        if (self::$lookback) {
+            $link = \html_writer::link(self::$lookback, get_string('lookback_link', 'quizaccess_pace'));
+            $hook->add_html(\html_writer::tag('p', $link, ['class' => 'quizaccess_pace-link']));
+            self::$lookback = null;
+        }
         if (self::$config === null) {
             return;
         }

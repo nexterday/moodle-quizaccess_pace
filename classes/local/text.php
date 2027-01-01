@@ -39,4 +39,15 @@ class text {
             default => get_string('minutes', 'quizaccess_pace', $minutes),
         };
     }
+
+    /**
+     * A measured time in minutes and seconds.
+     *
+     * @param float $seconds the time
+     * @return string for example "4:07"
+     */
+    public static function exact(float $seconds): string {
+        $seconds = (int) round($seconds);
+        return sprintf('%d:%02d', intdiv($seconds, MINSECS), $seconds % MINSECS);
+    }
 }
