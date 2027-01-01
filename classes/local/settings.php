@@ -218,10 +218,8 @@ class settings {
             return;
         }
         $row = ['preset' => $preset];
-        foreach ($preset === 'off' ? [] : self::CHOICES as $name => $values) {
-            $value = self::PRESETS[$preset][$name] ?? $quiz->{'pace_' . $name} ?? null;
-            // A select sends text, so the comparison is made with text.
-            $row[$name] = in_array((string) $value, array_map('strval', $values), true) ? $value : self::PRESETS['coach'][$name];
+        if ($preset !== 'off') {
+            $row += self::PRESETS[$preset] ?? self::clean(fn($name) => $quiz->{'pace_' . $name} ?? null);
         }
         $id = $DB->get_field('quizaccess_pace', 'id', ['quizid' => $quiz->id]);
         if ($id) {
@@ -229,6 +227,50 @@ class settings {
         } else if ($preset !== 'off') {
             $DB->insert_record('quizaccess_pace', ['quizid' => $quiz->id] + $row);
         }
+    }
+
+    /**
+     * Keeps only values that the form offers. Anything else becomes the value of the preset "coach".
+     *
+     * @param callable $read gets the name of a setting, returns its value
+     * @return array by name
+     */
+    private static function clean(callable $read): array {
+        $row = [];
+        foreach (self::CHOICES as $name => $values) {
+            $value = $read($name);
+            // Forms and backups hold text, so the comparison is made with text.
+            $row[$name] = in_array((string) $value, array_map('strval', $values), true) ? $value : self::PRESETS['coach'][$name];
+        }
+        return $row;
+    }
+
+    /**
+     * Stores the settings from a backup. The file may come from anywhere, so nothing in it is trusted.
+     *
+     * @param int $quizid the new quiz
+     * @param array $data fields of the old row
+     * @param callable $newslot gets the old id of a slot, returns the new one or false
+     */
+    public static function restore(int $quizid, array $data, callable $newslot): void {
+        global $DB;
+        $preset = $data['preset'] ?? null;
+        if (!in_array($preset, ['off', 'own', ...array_keys(self::PRESETS)], true)) {
+            return;
+        }
+        $row = ['quizid' => $quizid, 'preset' => $preset] + self::clean(fn($name) => $data[$name] ?? null);
+        $DB->insert_record('quizaccess_pace', $row);
+        $details = [];
+        foreach (self::decode_details($data['details'] ?? null) as $i => $values) {
+            $details[$i] = [];
+            foreach ($values as $slotid => $value) {
+                $new = $newslot($slotid);
+                if ($new) {
+                    $details[$i][$new] = $value;
+                }
+            }
+        }
+        self::save_details($quizid, ...$details);
     }
 
     /**

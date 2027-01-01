@@ -55,3 +55,12 @@ Written together with the plugin. Setup, test data and the figures of the last c
 - [ ] TP-55 More than one of ten ran out of time: no suggestion, but a sentence that the limit was short.
 - [ ] TP-56 Download as CSV and Excel: a question called `=1+1` arrives as text, one called `U & I < 5` without codes.
 - [ ] TP-57 Second attempts of the same people change nothing.
+
+## Copy, backup, reset, privacy
+
+- [ ] TP-60 Teacher: duplicate a quiz with weights and milestones. The copy has them at the same questions.
+- [ ] TP-61 Backup with user data, restore as a new course on another site: times, choices and figures are the same.
+- [ ] TP-62 Backup without user data: settings are there, times are not.
+- [ ] TP-63 Reset the course with "Delete all quiz attempts": the page "Time per question" has no figures any more.
+- [ ] TP-64 Privacy export of a student: the times per question and the chosen view are in it. After the deletion of the person they are gone.
+- [ ] TP-65 Restore a backup whose quiz.xml was changed by hand (place `<b>x</b>`, 999% for checking, -5 seconds): the quiz gets usual values.
