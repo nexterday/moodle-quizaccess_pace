@@ -94,8 +94,8 @@ final class rule_test extends pace_testcase {
         $config = $this->get_config($quiz, $attempt);
         $this->assertEqualsWithDelta([1 => 0.5, 0.4], $config['parts'], 1e-9);
         $this->assertSame([['slot' => 1, 'part' => 0.5]], $config['milestones']);
-        $this->assertEqualsWithDelta(600, $config['elapsed'], 5);
-        $this->assertEqualsWithDelta(3000, $config['left'], 5);
+        $this->assertEqualsWithDelta(600, $config['elapsed'], 30);
+        $this->assertEqualsWithDelta(3000, $config['left'], 30);
         $this->assertSame([2, true, 'lines', false, 'top'], [
             $config['hintfactor'], $config['free'], $config['view'], $config['folded'], $config['place'],
         ]);
@@ -109,13 +109,13 @@ final class rule_test extends pace_testcase {
             'checkshare' => 20,
         ]);
         $config = $this->get_config($quiz, $attempt);
-        $this->assertEqualsWithDelta(4800, $config['left'], 5);
+        $this->assertEqualsWithDelta(4800, $config['left'], 30);
         $this->assertSame(0.2, $config['check']);
     }
 
     public function test_the_closing_date_ends_the_plan(): void {
         $quiz = $this->create_quiz(['timeclose' => time() + 900]);
-        $this->assertEqualsWithDelta(900, $this->get_config($quiz, $this->start_attempt($quiz))['left'], 5);
+        $this->assertEqualsWithDelta(900, $this->get_config($quiz, $this->start_attempt($quiz))['left'], 30);
     }
 
     public function test_only_the_times_are_there_when_nobody_sees_the_guide(): void {

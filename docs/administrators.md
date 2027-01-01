@@ -29,6 +29,10 @@ Teachers see times with names only for single attempts, and each look is logged.
 
 Depending on your rules, recording the time per question may need to be named in your privacy notice, or agreed with a staff or student council.
 
+## Secure window
+
+With the setting "Full screen pop-up with some JavaScript security" Moodle shows the form before the start twice: once on the page of the quiz and once in the pop-up. It does so in every quiz with a time limit or a password, with and without the pace guide. The second answer counts.
+
 ## Remove
 
 Uninstalling deletes its tables, settings and preferences. Quizzes, attempts and marks stay as they are.

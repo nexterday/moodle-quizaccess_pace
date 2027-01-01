@@ -5,6 +5,10 @@ numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2027-01-01
+
+First release, a beta: tested on test sites, not yet in real courses.
+
 - Backup, restore and copies of a quiz keep settings, weights and milestones, and with user data also the times. Resetting a course deletes them.
 - Guides for teachers, students and administrators.
 - Figures for teachers: time per question over all people, how many ran out of time, and a time limit that would have been enough. Without names, and only from five people on. Download as a file.
